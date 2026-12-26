@@ -2,9 +2,9 @@
  * api/index.js
  * Vercel Serverless Function entry point for FindIt AI.
  *
- * Defers backend module imports inside getInitializedApp() so any startup or
- * environment error returns a clear, non-secret JSON diagnostic instead of a
- * blank FUNCTION_INVOCATION_FAILED crash.
+ * Uses raw Node HTTP response methods in the catch handler (res.statusCode / res.end)
+ * so startup errors NEVER trigger a secondary "res.status is not a function" crash
+ * and always return a clear, non-secret JSON diagnostic.
  */
 
 'use strict';
@@ -33,13 +33,23 @@ async function getInitializedApp() {
   return initPromise;
 }
 
+function sendJson(res, statusCode, payload) {
+  if (res.headersSent) {
+    res.end();
+    return;
+  }
+  res.statusCode = statusCode;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.end(JSON.stringify(payload, null, 2));
+}
+
 module.exports = async (req, res) => {
   try {
     const app = await getInitializedApp();
     return app(req, res);
   } catch (err) {
     console.error('[VERCEL_INIT_ERROR]', err && err.stack ? err.stack : err);
-    return res.status(500).json({
+    return sendJson(res, 500, {
       success: false,
       errorType: (err && err.name) || 'StartupError',
       message: (err && err.message) || 'Server initialization failed.',
