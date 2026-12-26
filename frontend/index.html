@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FindIt AI — Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+            <path d="M11 8v6M8 11h6"></path>
+          </svg>
+        </div>
+        <div class="brand-text">FindIt <span>AI</span></div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#features">How It Works</a>
+        <a href="/kb">Knowledge Base</a>
+        <a href="/admin/login">Admin Login</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/login" class="btn btn-secondary btn-sm">Student Login</a>
+        <a href="/register" class="btn btn-primary btn-sm">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">
+            <span class="pulse-dot"></span>
+            Campus Lost &amp; Found
+          </div>
+          <h1>
+            Find Lost Items <span class="gradient-text">Faster &amp; Smarter</span>
+          </h1>
+          <p class="hero-subtitle">
+            Report lost or found belongings, get clear match suggestions with explanations, verify ownership safely, and follow the shortest campus route to the Collection Desk.
+          </p>
+          <div class="hero-cta">
+            <a href="/register" class="btn btn-primary btn-lg">Create Student Account</a>
+            <a href="/login" class="btn btn-secondary btn-lg">Student Login</a>
+            <a href="/admin/login" class="btn btn-secondary btn-lg">Admin Login</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-chip">
+              <strong>Smart Matching</strong>
+              <span>Rules + probability scoring</span>
+            </div>
+            <div class="metric-chip">
+              <strong>Safe Claims</strong>
+              <span>Private ownership verification</span>
+            </div>
+            <div class="metric-chip">
+              <strong>Shortest Route</strong>
+              <span>Directions to Collection Desk</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="glass-card agent-preview">
+          <div class="preview-header">
+            <div>
+              <div class="preview-title">Recovery Steps</div>
+              <span style="font-size:0.78rem;color:var(--text-muted);">From report to handover</span>
+            </div>
+            <span class="badge badge-cyan">Active</span>
+          </div>
+          <div class="threshold-box" style="gap:10px;">
+            <div class="threshold-row"><span>1. Report Item</span><span class="badge badge-blue">Private proof saved</span></div>
+            <div class="threshold-row"><span>2. Match Suggestions</span><span class="badge badge-cyan">Rules + probability</span></div>
+            <div class="threshold-row"><span>3. Submit Claim</span><span class="badge badge-amber">Admin checks proof</span></div>
+            <div class="threshold-row"><span>4. Get Notified</span><span class="badge badge-emerald">Shortest pickup route</span></div>
+            <div class="threshold-row"><span>5. Hand Over Item</span><span class="badge badge-emerald">Case closed safely</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Everything You Need to Recover Lost Items</h2>
+          <p>Simple, transparent tools for students and campus staff.</p>
+        </div>
+        <div class="features-grid">
+          <div class="glass-card feature-card"><h3>Smart Agent</h3><p>Clearly defined goal, actions, and safeguards against privacy leaks, false claims, and unfair bias.</p></div>
+          <div class="glass-card feature-card"><h3>Campus Route Search</h3><p>Compares Uniform Cost Search and A* to guide you along the shortest path to the Collection Desk.</p></div>
+          <div class="glass-card feature-card"><h3>Optimal One-to-One Pairing</h3><p>Assigns found items to lost reports without assigning the same item twice.</p></div>
+          <div class="glass-card feature-card"><h3>Clear Rule Explanations</h3><p>Every suggestion shows the exact IF-THEN rules that matched your item.</p></div>
+          <div class="glass-card feature-card"><h3>Knowledge Base</h3><p>Uses item categories, colour synonyms, and campus building locations to catch similar descriptions.</p></div>
+          <div class="glass-card feature-card"><h3>Probability &amp; Learning</h3><p>Handles missing details gracefully and improves over time from admin Confirm/Reject decisions.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>FindIt AI — Campus Lost &amp; Found</span>
+      <span id="systemStatusText">Checking status...</span>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Knowledge Base &amp; Route Search — FindIt AI</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></div>
+        <div class="brand-text">FindIt <span>AI</span></div>
+      </a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-ghost btn-sm">Home</a>
+        <a href="/login" class="btn btn-secondary btn-sm">Student Login</a>
+        <a href="/admin/login" class="btn btn-secondary btn-sm">Admin Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding:36px 24px 60px;">
+    <div style="margin-bottom:28px;">
+      <span class="badge badge-cyan">Knowledge Base &amp; Route Search</span>
+      <h1 style="font-family:var(--font-display);font-size:2.1rem;margin:10px 0 8px;">Campus Knowledge Base</h1>
+      <p style="color:var(--text-secondary);max-width:740px;">
+        Explore item templates, colour synonyms, campus locations, matching rules, agent design, and shortest-route search to the Collection Desk.
+      </p>
+    </div>
+
+    <!-- Interactive UCS vs A* Route Tester -->
+    <section class="glass-card panel">
+      <div class="panel-header">
+        <div>
+          <h2>Campus Graph: Uniform Cost Search vs A*</h2>
+          <p>Both algorithms find the exact same optimal path; A* uses straight-line Euclidean distance (admissible heuristic) to expand fewer nodes.</p>
+        </div>
+        <div class="toolbar" style="margin-bottom:0;">
+          <select class="form-select" id="routeFrom" aria-label="Starting campus location"></select>
+          <select class="form-select" id="routeTo" aria-label="Goal location"></select>
+          <button class="btn btn-primary btn-sm" id="runRouteBtn">Compare UCS vs A*</button>
+        </div>
+      </div>
+
+      <div id="routeMapContainer" style="background:rgba(4,10,24,0.8);border:1px solid var(--border-subtle);border-radius:14px;padding:12px;overflow-x:auto;margin-bottom:18px;"></div>
+      <div id="routeResultBox"></div>
+    </section>
+
+    <!-- Intelligent Agent PEAS & Ethics -->
+    <section class="glass-card panel">
+      <div class="panel-header">
+        <div>
+          <h2>Intelligent Agent Specification &amp; Ethics</h2>
+          <p>Goal, environment, actions, performance measures, and safeguards</p>
+        </div>
+      </div>
+      <div id="agentPeasBox"><div class="loading-state"><span class="spinner"></span> Loading agent specification...</div></div>
+    </section>
+
+    <!-- Item Frames & Colour Synonyms -->
+    <div class="panel-grid equal">
+      <section class="glass-card panel">
+        <div class="panel-header">
+          <div>
+            <h2>Colour Synonyms</h2>
+            <p>Canonical colour grouping used in matching</p>
+          </div>
+        </div>
+        <div id="colourSynonymsBox"></div>
+      </section>
+
+      <section class="glass-card panel">
+        <div class="panel-header">
+          <div>
+            <h2>Location Hierarchy</h2>
+            <p>Campus → Zone → Building → Spots</p>
+          </div>
+        </div>
+        <div id="locationHierarchyBox"></div>
+      </section>
+    </div>
+
+    <!-- Item Frames -->
+    <section class="glass-card panel">
+      <div class="panel-header">
+        <div>
+          <h2>Item Frames</h2>
+          <p>Default attributes for each item category</p>
+        </div>
+      </div>
+      <div id="itemFramesBox" class="features-grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;"></div>
+    </section>
+
+    <!-- IF-THEN Rules Table -->
+    <section class="glass-card panel">
+      <div class="panel-header">
+        <div>
+          <h2>Matching Rules (IF-THEN)</h2>
+          <p>Forward-chaining rules used to explain every match suggestion</p>
+        </div>
+      </div>
+      <div id="rulesTableBox"></div>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/kb.js"></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — FindIt AI</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <a href="/" class="brand">
+          <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></div>
+          <div class="brand-text">FindIt <span>AI</span></div>
+        </a>
+        <span class="sidebar-role-tag" style="color:#ffd06d;border-color:rgba(245,183,59,0.4);background:rgba(245,183,59,0.12);">Admin Panel</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="overview">Overview</button>
+        <button class="nav-item" data-view="claims">Verify Claims <span id="claimsBadge" class="badge badge-amber" style="margin-left:auto;display:none;">0</span></button>
+        <button class="nav-item" data-view="matches">Matches &amp; Handover</button>
+        <button class="nav-item" data-view="csp">CSP Assignment</button>
+        <button class="nav-item" data-view="learning">Naive Bayes Learning</button>
+        <button class="nav-item" data-view="reports">Manage Reports</button>
+        <button class="nav-item" data-view="users">Manage Users</button>
+        <button class="nav-item" data-view="activity">Activity Log</button>
+        <a class="nav-item" href="/kb">Knowledge Base</a>
+        <button class="nav-item logout" id="logoutBtn">Logout</button>
+      </nav>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+          <div class="topbar-title">
+            <h1 id="pageTitle">Overview</h1>
+            <p id="pageSubtitle">Campus lost &amp; found summary and verification</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-primary btn-sm" id="runGlobalScanBtn">Run Match Scan</button>
+          <div class="user-chip">
+            <div class="user-avatar" id="topbarAvatar">A</div>
+            <div class="user-chip-info">
+              <strong id="topbarName">Admin</strong>
+              <span>Administrator</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- 1. Overview -->
+        <section class="view-section active" id="view-overview">
+          <div class="stats-grid">
+            <div class="glass-card stat-card"><div><div class="stat-card-label">Users</div><div class="stat-card-value" id="admUsers">0</div></div></div>
+            <div class="glass-card stat-card"><div><div class="stat-card-label">Lost / Found Items</div><div class="stat-card-value" id="admItems">0 / 0</div></div></div>
+            <div class="glass-card stat-card"><div><div class="stat-card-label">Pending Claims</div><div class="stat-card-value" id="admClaims">0</div></div></div>
+            <div class="glass-card stat-card"><div><div class="stat-card-label">Handed Over</div><div class="stat-card-value" id="admHandedOver">0</div></div></div>
+          </div>
+
+          <div class="stats-grid cols-3">
+            <div class="glass-card stat-card"><div><div class="stat-card-label">NB Accuracy (Before Learning)</div><div class="stat-card-value" id="admNbBase">—</div><div class="stat-card-sub" id="admNbBaseSub">Separate synthetic test set</div></div></div>
+            <div class="glass-card stat-card"><div><div class="stat-card-label">NB Accuracy (After Learning)</div><div class="stat-card-value" id="admNbCurr" style="color:var(--cyan);">—</div><div class="stat-card-sub" id="admNbUpdates">0 admin feedback updates</div></div></div>
+            <div class="glass-card stat-card"><div><div class="stat-card-label">Confirmed Matches</div><div class="stat-card-value" id="admConfirmed">0</div><div class="stat-card-sub">Ready for handover</div></div></div>
+          </div>
+
+          <div class="panel-grid equal">
+            <div class="glass-card panel"><div class="panel-header"><h3>Reports by Category</h3></div><div id="categoryChart" class="bar-chart"></div></div>
+            <div class="glass-card panel"><div class="panel-header"><h3>Status Breakdown</h3></div><div id="statusChart" class="donut-wrap"></div></div>
+          </div>
+
+          <div class="glass-card panel">
+            <div class="panel-header"><h3>Recent Activity</h3><button class="btn btn-secondary btn-sm" id="refreshOverviewBtn">Refresh</button></div>
+            <div id="overviewActivityList" class="activity-list"></div>
+          </div>
+        </section>
+
+        <!-- 2. Verify Claims -->
+        <section class="view-section" id="view-claims">
+          <div class="glass-card panel">
+            <div class="panel-header">
+              <div><h2>Verify Student Claims</h2><p>Compare the student’s proof against hidden identifying details before approving.</p></div>
+            </div>
+            <div id="claimsContainer" class="matches-grid"></div>
+          </div>
+        </section>
+
+        <!-- 3. Matches & Handover -->
+        <section class="view-section" id="view-matches">
+          <div class="glass-card panel">
+            <div class="panel-header">
+              <div><h2>Matches &amp; Handover</h2><p>Confirm or reject suggestions and record item handover.</p></div>
+              <select class="form-select" id="admMatchFilter" style="width:auto;padding:8px 12px;">
+                <option value="">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="handed_over">Handed Over</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+            <div id="admMatchesContainer" class="matches-grid"></div>
+          </div>
+        </section>
+
+        <!-- 4. CSP Optimal Assignment -->
+        <section class="view-section" id="view-csp">
+          <div class="glass-card panel">
+            <div class="panel-header">
+              <div><h2>CSP Backtracking — Optimal One-to-One Assignment</h2><p>Assigns at most ONE found item per lost report (All-Different constraint), maximizing total match score.</p></div>
+              <button class="btn btn-primary btn-sm" id="runCspBtn">Solve CSP Now</button>
+            </div>
+            <div id="cspContainer"></div>
+          </div>
+        </section>
+
+        <!-- 5. Naive Bayes Learning Metrics -->
+        <section class="view-section" id="view-learning">
+          <div class="glass-card panel">
+            <div class="panel-header">
+              <div><h2>Naive Bayes Learning</h2><p>Model metrics before and after admin Confirm/Reject feedback (<strong>Synthetic</strong> test set).</p></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-secondary btn-sm" id="refreshModelBtn">Refresh Metrics</button>
+                <button class="btn btn-danger btn-sm" id="resetModelBtn">Reset to Baseline</button>
+              </div>
+            </div>
+            <div id="learningContainer"></div>
+          </div>
+        </section>
+
+        <!-- 6. Manage Reports -->
+        <section class="view-section" id="view-reports">
+          <div class="glass-card panel">
+            <div class="panel-header"><div><h2>Manage All Reports</h2><p>Inspect details, update status, or remove reports.</p></div></div>
+            <div class="toolbar">
+              <input class="form-input search-input" id="reportsSearch" type="search" placeholder="Search reports..." />
+              <select class="form-select" id="reportsTypeFilter">
+                <option value="all">Lost &amp; Found</option>
+                <option value="lost">Lost Only</option>
+                <option value="found">Found Only</option>
+              </select>
+              <button class="btn btn-secondary btn-sm" id="reportsFilterBtn">Apply</button>
+            </div>
+            <div id="reportsTableContainer"></div>
+          </div>
+        </section>
+
+        <!-- 7. Manage Users -->
+        <section class="view-section" id="view-users">
+          <div class="glass-card panel">
+            <div class="panel-header"><div><h2>Registered Users</h2><p>Student and administrator accounts.</p></div></div>
+            <div class="toolbar">
+              <input class="form-input search-input" id="usersSearch" type="search" placeholder="Search name, username, email..." />
+              <button class="btn btn-secondary btn-sm" id="usersSearchBtn">Search</button>
+            </div>
+            <div id="usersTableContainer"></div>
+          </div>
+        </section>
+
+        <!-- 8. Activity Log -->
+        <section class="view-section" id="view-activity">
+          <div class="glass-card panel">
+            <div class="panel-header"><div><h2>Activity Log</h2><p>Recent system and review events.</p></div></div>
+            <div id="fullActivitiesList" class="activity-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="appModal">
+    <div class="glass-card modal-dialog wide">
+      <div class="modal-header"><h3 id="modalTitle">Details</h3><button class="modal-close" id="modalCloseBtn">&times;</button></div>
+      <div id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

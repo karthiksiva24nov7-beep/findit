@@ -1,0 +1,19 @@
+{
+  "name": "findit-ai",
+  "version": "1.0.0",
+  "description": "FindIt AI - Intelligent Campus Lost & Found Recovery System",
+  "private": true,
+  "workspaces": [
+    "backend"
+  ],
+  "scripts": {
+    "dev": "npm --workspace=backend run dev",
+    "start": "npm --workspace=backend start",
+    "setup-admin": "npm --workspace=backend run setup-admin",
+    "seed": "npm --workspace=backend run seed",
+    "test": "npm --workspace=backend test"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

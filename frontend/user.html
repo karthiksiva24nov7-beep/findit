@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard — FindIt AI</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <a href="/" class="brand">
+          <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></div>
+          <div class="brand-text">FindIt <span>AI</span></div>
+        </a>
+        <span class="sidebar-role-tag">Student Portal</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard">Dashboard</button>
+        <button class="nav-item" data-view="report-lost">Report Lost Item</button>
+        <button class="nav-item" data-view="report-found">Report Found Item</button>
+        <button class="nav-item" data-view="my-reports">My Reports</button>
+        <button class="nav-item" data-view="matches">Suggested Matches</button>
+        <button class="nav-item" data-view="history">Match History</button>
+        <button class="nav-item" data-view="notifications">Notifications <span id="notifBadge" class="badge badge-cyan" style="margin-left:auto;display:none;">0</span></button>
+        <a class="nav-item" href="/kb">Knowledge Base</a>
+        <button class="nav-item" data-view="profile">My Profile</button>
+        <button class="nav-item logout" id="logoutBtn">Logout</button>
+      </nav>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+          <div class="topbar-title">
+            <h1 id="pageTitle">Dashboard</h1>
+            <p id="pageSubtitle">Student Lost &amp; Found Intelligent Agent</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="user-chip">
+            <div class="user-avatar" id="topbarAvatar">S</div>
+            <div class="user-chip-info">
+              <strong id="topbarName">Student</strong>
+              <span>Student</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- 1. Dashboard -->
+        <section class="view-section active" id="view-dashboard">
+          <div class="stats-grid">
+            <div class="glass-card stat-card"><div><div class="stat-card-label">Lost Reports</div><div class="stat-card-value" id="statLost">0</div></div></div>
+            <div class="glass-card stat-card"><div><div class="stat-card-label">Found Reports</div><div class="stat-card-value" id="statFound">0</div></div></div>
+            <div class="glass-card stat-card"><div><div class="stat-card-label">Suggested Matches</div><div class="stat-card-value" id="statMatches">0</div></div></div>
+            <div class="glass-card stat-card"><div><div class="stat-card-label">Unread Alerts</div><div class="stat-card-value" id="statNotifs">0</div></div></div>
+          </div>
+
+          <div class="panel-grid">
+            <div class="glass-card panel">
+              <div class="panel-header"><div><h3>Recent Activity</h3><p>Latest updates on your account</p></div><button class="btn btn-secondary btn-sm" id="refreshDashBtn">Refresh</button></div>
+              <div id="userActivityList" class="activity-list"></div>
+            </div>
+            <div class="glass-card panel">
+              <div class="panel-header"><div><h3>Quick Actions</h3><p>Common tasks</p></div></div>
+              <div class="quick-actions">
+                <button class="btn btn-primary" data-jump="report-lost">Report Lost Item</button>
+                <button class="btn btn-secondary" data-jump="report-found">Report Found Item</button>
+                <button class="btn btn-secondary" data-jump="matches">View Matches &amp; Claim</button>
+                <a class="btn btn-secondary" href="/kb">UCS vs A* Map</a>
+              </div>
+              <div class="reasoning-box" style="margin-top:16px;margin-bottom:0;">
+                <strong>Privacy Protection:</strong> Your <em>private identifying detail</em> is never shown to other students. Only you and the campus admin can inspect it during claim verification.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Report Lost -->
+        <section class="view-section" id="view-report-lost">
+          <div class="glass-card panel" style="max-width:860px;">
+            <div class="panel-header"><div><h2>Report Lost Item</h2><p>Share where you last saw it so we can find possible matches.</p></div><span class="badge badge-rose">Lost</span></div>
+            <div id="lostFormError" class="form-error-banner"></div>
+            <div id="lostFormSuccess" class="form-success-banner"></div>
+            <form id="lostItemForm" enctype="multipart/form-data">
+              <div class="form-grid">
+                <div class="form-group"><label class="form-label" for="lostItemName">Item Name <span class="req">*</span></label><input class="form-input" id="lostItemName" name="itemName" placeholder="e.g. Black Wallet" required /></div>
+                <div class="form-group"><label class="form-label" for="lostCategory">Category <span class="req">*</span></label><select class="form-select" id="lostCategory" name="category" required></select></div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group"><label class="form-label" for="lostColour">Colour (optional)</label><input class="form-input" id="lostColour" name="colour" placeholder="e.g. Black" /></div>
+                <div class="form-group"><label class="form-label" for="lostLocation">Last Seen Location <span class="req">*</span></label><input class="form-input" id="lostLocation" name="location" placeholder="e.g. Central Library / Reading Room" required /></div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group"><label class="form-label" for="lostDate">Date Lost <span class="req">*</span></label><input class="form-input" id="lostDate" name="dateLost" type="date" required /></div>
+                <div class="form-group"><label class="form-label" for="lostContact">Contact Info</label><input class="form-input" id="lostContact" name="contactDetails" placeholder="Defaults to your account email" /></div>
+              </div>
+              <div class="form-group"><label class="form-label" for="lostDescription">Public Description</label><textarea class="form-textarea" id="lostDescription" name="description" placeholder="General visible details (shared in matches)."></textarea></div>
+              <div class="form-group">
+                <label class="form-label" for="lostPrivate">Private Identifying Detail (hidden from other students)</label>
+                <textarea class="form-textarea" id="lostPrivate" name="privateDetail" style="min-height:74px;border-color:rgba(245,183,59,0.45);" placeholder="e.g. Serial number, hidden sticker, or card ending digits — used to verify your claim."></textarea>
+              </div>
+              <div class="form-group"><label class="form-label" for="lostImage">Optional Photo (JPEG/PNG/WebP/GIF, max 5MB)</label><input class="form-input" id="lostImage" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" /></div>
+              <button type="submit" class="btn btn-primary btn-lg" id="lostSubmitBtn">Submit Lost Report &amp; Match</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- 3. Report Found -->
+        <section class="view-section" id="view-report-found">
+          <div class="glass-card panel" style="max-width:860px;">
+            <div class="panel-header"><div><h2>Report Found Item</h2><p>Keep secret markings inside the Private Identifying Detail field so false claims are blocked.</p></div><span class="badge badge-blue">Found</span></div>
+            <div id="foundFormError" class="form-error-banner"></div>
+            <div id="foundFormSuccess" class="form-success-banner"></div>
+            <form id="foundItemForm" enctype="multipart/form-data">
+              <div class="form-grid">
+                <div class="form-group"><label class="form-label" for="foundItemName">Item Name <span class="req">*</span></label><input class="form-input" id="foundItemName" name="itemName" placeholder="e.g. Leather Billfold" required /></div>
+                <div class="form-group"><label class="form-label" for="foundCategory">Category <span class="req">*</span></label><select class="form-select" id="foundCategory" name="category" required></select></div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group"><label class="form-label" for="foundColour">Colour (optional)</label><input class="form-input" id="foundColour" name="colour" placeholder="e.g. Matte Black" /></div>
+                <div class="form-group"><label class="form-label" for="foundLocation">Found Location <span class="req">*</span></label><input class="form-input" id="foundLocation" name="location" placeholder="e.g. Reading Room / Block A" required /></div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group"><label class="form-label" for="foundDate">Date Found <span class="req">*</span></label><input class="form-input" id="foundDate" name="dateFound" type="date" required /></div>
+                <div class="form-group"><label class="form-label" for="foundContact">Contact / Handoff Note</label><input class="form-input" id="foundContact" name="contactDetails" placeholder="Defaults to your email" /></div>
+              </div>
+              <div class="form-group"><label class="form-label" for="foundDescription">Public Description</label><textarea class="form-textarea" id="foundDescription" name="description" placeholder="Visible clues only."></textarea></div>
+              <div class="form-group">
+                <label class="form-label" for="foundPrivate">Private Identifying Detail (hidden from other students)</label>
+                <textarea class="form-textarea" id="foundPrivate" name="privateDetail" style="min-height:74px;border-color:rgba(245,183,59,0.45);" placeholder="Secret detail only the real owner knows."></textarea>
+              </div>
+              <div class="form-group"><label class="form-label" for="foundImage">Optional Photo</label><input class="form-input" id="foundImage" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" /></div>
+              <button type="submit" class="btn btn-primary btn-lg" id="foundSubmitBtn">Submit Found Report &amp; Match</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- 4. My Reports -->
+        <section class="view-section" id="view-my-reports">
+          <div class="glass-card panel">
+            <div class="panel-header">
+              <div><h2>My Reports</h2><p>Your submitted lost and found reports.</p></div>
+              <div class="tabs" id="myReportsTabs">
+                <button class="tab-btn active" data-type="lost">Lost</button>
+                <button class="tab-btn" data-type="found">Found</button>
+              </div>
+            </div>
+            <div id="myReportsTableContainer"></div>
+          </div>
+        </section>
+
+        <!-- 5. Suggested Matches -->
+        <section class="view-section" id="view-matches">
+          <div class="glass-card panel">
+            <div class="panel-header">
+              <div><h2>Suggested Matches</h2><p>Click "Why This Match?" to inspect fired rules, Naive Bayes probability, route comparison, and recovery plan.</p></div>
+              <button class="btn btn-primary btn-sm" id="runUserScanBtn">Re-Scan My Items</button>
+            </div>
+            <div id="userMatchesContainer" class="matches-grid"></div>
+          </div>
+        </section>
+
+        <!-- 6. Match History -->
+        <section class="view-section" id="view-history">
+          <div class="glass-card panel">
+            <div class="panel-header"><div><h2>Match History</h2><p>Confirmed, rejected, and handed-over matches.</p></div></div>
+            <div id="userHistoryContainer" class="matches-grid"></div>
+          </div>
+        </section>
+
+        <!-- 7. Notifications -->
+        <section class="view-section" id="view-notifications">
+          <div class="glass-card panel">
+            <div class="panel-header">
+              <div><h2>In-App Notifications</h2><p>Real alerts for matches, claim reviews, and handovers.</p></div>
+              <button class="btn btn-secondary btn-sm" id="markAllReadBtn">Mark All Read</button>
+            </div>
+            <div id="notificationsList" class="activity-list"></div>
+          </div>
+        </section>
+
+        <!-- 8. Profile -->
+        <section class="view-section" id="view-profile">
+          <div class="glass-card panel" style="max-width:720px;">
+            <div class="profile-banner">
+              <div class="profile-avatar-lg" id="profileAvatar">S</div>
+              <div><h2 id="profileDisplayName">—</h2><p id="profileDisplayMeta" style="color:var(--text-secondary);"></p></div>
+            </div>
+            <div id="profileError" class="form-error-banner"></div>
+            <div id="profileSuccess" class="form-success-banner"></div>
+            <form id="profileForm">
+              <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" id="profileName" required /></div>
+              <div class="form-grid">
+                <div class="form-group"><label class="form-label">Username</label><input class="form-input" id="profileUsername" required /></div>
+                <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="profileEmail" type="email" required /></div>
+              </div>
+              <button type="submit" class="btn btn-primary" id="saveProfileBtn">Save Changes</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="appModal">
+    <div class="glass-card modal-dialog wide">
+      <div class="modal-header"><h3 id="modalTitle">Details</h3><button class="modal-close" id="modalCloseBtn">&times;</button></div>
+      <div id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/user.js"></script>
+</body>
+</html>
