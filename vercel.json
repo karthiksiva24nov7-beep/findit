@@ -3,7 +3,7 @@
   "functions": {
     "api/index.js": {
       "maxDuration": 30,
-      "includeFiles": "{ai/**,frontend/**,backend/{config,controllers,middleware,models,routes,services,utils}/**}"
+      "includeFiles": "{ai/**,frontend/**,backend/config/**,backend/controllers/**,backend/middleware/**,backend/models/**,backend/routes/**,backend/services/**,backend/utils/**}"
     }
   },
   "rewrites": [

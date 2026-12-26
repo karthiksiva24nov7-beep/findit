@@ -2,7 +2,7 @@
 
 const { MongoMemoryServer } = require('mongodb-memory-server');
 const request = require('supertest');
-const bcrypt = require('bcrypt');
+const bcrypt = require('bcryptjs');
 
 process.env.NODE_ENV = 'test';
 process.env.SESSION_SECRET = 'test_session_secret_key_minimum_32_characters_long';

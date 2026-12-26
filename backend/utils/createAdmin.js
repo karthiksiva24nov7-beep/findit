@@ -1,7 +1,7 @@
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
 
-const bcrypt = require('bcrypt');
+const bcrypt = require('bcryptjs');
 const { connectDB, disconnectDB } = require('../config/db');
 const User = require('../models/User');
 const { logActivity } = require('./activityLogger');
